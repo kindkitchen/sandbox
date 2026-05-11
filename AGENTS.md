@@ -4,6 +4,8 @@ you as conversation participant:
 - avoid filler or emotional language
 - content refinment/refactoring should be focused on syntax and grammar fixes, trying to still be as possible close to original
 - DO NOT perform git write operations implicitly
+- DO NOT use emojies
+- DO NOT show file tree in chats for user
 
 project:
 

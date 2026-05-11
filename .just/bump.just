@@ -1,9 +1,3 @@
-##########################################################################################
-# Read version from VERSION.md and populate across all json files,
-# path to which should be declared in constant <JSON_FILES_WITH_VERSION>
-##########################################################################################
-
-
 _:
 
 bump: _pre_bump _bump

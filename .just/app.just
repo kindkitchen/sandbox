@@ -1,10 +1,6 @@
-##########################################################################################
-# The shorthand that allow proxy any commands to the context of some member.
-##########################################################################################
-
-
 _:
 
+[doc("""Proxy commands to the context of a member root""")]
 [script('bash')]
 app target="" *args="":
     cd {{ ROOT }}

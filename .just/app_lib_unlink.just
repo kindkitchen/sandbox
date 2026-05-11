@@ -1,10 +1,8 @@
-##########################################################################################
-# Simply remove link of the lib from some member.
-##########################################################################################
-
-
 _:
 
+[doc("""
+  Remove library symbolic link from an app member.
+""")]
 [script('bash')]
 app_lib_unlink app lib alias="":
     cd {{ ROOT }}

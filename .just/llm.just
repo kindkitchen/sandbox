@@ -1,21 +1,22 @@
-##########################################################################################
-# Recursively aggregate all *.md files content into single llm.txt one
-##########################################################################################
-
-[doc('collect all *.md files into single llm.txt')]
-[no-cd]
+[doc("""
+Recursively aggregate all *.md files content into single llm.txt.
+---
+This task collects all markdown files from the project and combines them into
+a single llm.txt file for integration with LLM tools and copilot.
+""")]
 [script('bash')]
+[no-cd]
 llm:
     just app project_support deno run -A src/lib/llm_txt_from_all_md.ts --root="$(pwd)"
 
-##########################################################################################
-# For copilot integration, the copilot task additionally collect it
-# in .github/copilot-context.md so it will be auto-attached to each prompt.
-##########################################################################################
-
-[doc('the same as <just llm> but additionally place specifically for copilot')]
-[no-cd]
+[doc("""
+Generate copilot-specific instructions (extends <just llm>).
+---
+Generates the same llm.txt aggregation but places it in .github/copilot-instructions.md
+so it will be automatically attached to each copilot prompt for context.
+""")]
 [script('bash')]
+[no-cd]
 copilot:
     if [ ! -d ".github" ]; then
         just printError "Error: .github folder not found in current directory."

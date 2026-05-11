@@ -1,8 +1,6 @@
-##########################################################################################
-# The same as <just app> but special for root of this project (root of the members).
-##########################################################################################
-
-
+[doc("""
+Specialized root project (members) task - similar to <just app>
+""")]
 [script('bash')]
 home *args="":
     cd {{ ROOT }}

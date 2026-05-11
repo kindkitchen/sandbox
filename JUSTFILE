@@ -27,7 +27,7 @@ JSON_FILES_WITH_VERSION := '''\
  hft_order_book_data_source/deno.json\
 '''
 ROOT := justfile_directory()
-OPEN_FOLDER_IN_EDITOR := "code -r"
+OPEN_FOLDER_IN_EDITOR := "zeditor -r"
 
 [script('bash')]
 _______________:

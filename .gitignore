@@ -1,4 +1,6 @@
 .env
-dist
-node_modules
 
+dist/
+node_modules/
+
+/.git-worktree-directory/

@@ -38,17 +38,11 @@ for entry in "${REPOS[@]}"; do
     git branch -M main
     git push origin main --force
   else
-    just printInfo "Non-root path, copying .git folder"
-    cp -r .git "$PATH_TO_REPO/.git"
-
+    just printInfo "Non-root path, initializing clean .git"
     cd "$PATH_TO_REPO"
 
-    git remote remove origin 2>/dev/null || true
+    git init -b "$timestamp"
     git remote add origin "$REMOTE"
-
-    # create orphan branch
-    git checkout --orphan "$timestamp"
-    git reset --hard
 
     git add -A
     git commit -m "$message"
@@ -56,7 +50,7 @@ for entry in "${REPOS[@]}"; do
     git push origin HEAD:"$timestamp" --force
     git push origin HEAD:main --force
 
-    just printInfo "Cleaning up copied .git"
+    just printInfo "Cleaning up .git"
     rm -rf .git
 
     cd - >/dev/null

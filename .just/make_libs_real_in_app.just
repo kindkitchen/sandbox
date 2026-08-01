@@ -10,13 +10,15 @@ make_libs_real_in_app app:
     ls
     find "{{ app }}" -type l | while read link; do
         src=$(readlink "$link")
-        rm "$link"
-        mkdir "$link"
-        cd "$link"
-        cd ..
-        path=$(pwd)/$(basename $link)
+        dir=$(dirname "$link")
+        base=$(basename "$link")
+        
+        cd "$dir"
+        rm "$base"
         just printInfo "pwd: $(pwd)"
-        just printInfo "command: cp -r $src/* $path"
-        cp -r "$src"/* "$path"
+        just printInfo "command: cp -R \"$src\"/. \"$base\""
+        mkdir "$base"
+        cp -R "$src"/. "$base"
+        
         cd {{ ROOT }}
     done
